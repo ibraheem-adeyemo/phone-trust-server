@@ -3,6 +3,7 @@ import User from '../models/user.js';
 
 export const authMiddleware = async (req, res, next) => {
   let token;
+
   if (
     req.headers.authorization &&
     req.headers.authorization.startsWith('Bearer')

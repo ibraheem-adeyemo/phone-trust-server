@@ -1,0 +1,59 @@
+version:  '3.8'
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    networks:
+      - webnet
+
+  app:
+    image: myapp:latest
+    build: ./app
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+    depends_on:
+      - db
+    networks:
+      - webnet
+
+  db:
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=mydatabase
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - webnet
+
+
+# version: "3.9"
+# services:
+#   app:
+#     build: .
+#     container_name: phone-register-app
+#     ports:
+#       - "5000:5000"
+#     env_file: 
+#       - .env
+#     depends_on:
+#       - mongo
+#     volumes:
+#       - .:/usr/src/app
+#     command: npm run dev
+
+#   mongo:
+#     image: mongo:6
+#     container_name: phone-register-db
+#     ports:
+#       - "27017:27017"
+#     volumes:
+#       - mongo-data:/data/db
+
+# volumes:
+#   mongo-data:
